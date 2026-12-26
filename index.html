@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Validation Form</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-wrapper">
+      <section class="form-card" aria-labelledby="form-title">
+        <header class="form-header">
+          <h1 id="form-title">Create Account</h1>
+          <p class="form-subtitle">
+            All three fields are required and validated with regular expressions.
+          </p>
+        </header>
+
+        <!-- Error summary announced on invalid submit -->
+        <div
+          id="error-summary"
+          class="banner banner-error"
+          role="alert"
+          hidden
+        ></div>
+
+        <!-- Success banner announced after all fields pass -->
+        <div
+          id="success-status"
+          class="banner banner-success"
+          role="status"
+          hidden
+        ></div>
+
+        <form id="registration-form" novalidate>
+          <!-- Password Field -->
+          <div class="field-group" data-field="password">
+            <div class="label-row">
+              <label for="password" class="field-label">
+                Password <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <span id="password-valid-badge" class="valid-badge" hidden>
+                <span aria-hidden="true">&#10003;</span> Valid
+              </span>
+            </div>
+
+            <div class="input-with-action">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                class="field-input"
+                autocomplete="new-password"
+                required
+                aria-describedby="password-hint password-checklist password-errors"
+              />
+              <button
+                id="toggle-password"
+                type="button"
+                class="toggle-visibility-btn"
+                aria-pressed="false"
+                aria-label="Show password"
+              >
+                Show
+              </button>
+            </div>
+
+            <p id="password-hint" class="field-hint">
+              Exactly 13 characters in any order: 5 uppercase letters (A&ndash;Z), 6 symbols from
+              <code>!@#$%^&amp;*()_+=[]{};:,.&lt;&gt;?/~</code>, and 2 hyphens (<code>-</code>).
+              Spaces are not trimmed.
+            </p>
+
+            <ul
+              id="password-checklist"
+              class="password-checklist"
+              aria-label="Password character progress"
+            >
+              <li class="checklist-item" data-counter="capitals">
+                <span class="checklist-icon" aria-hidden="true">&#9675;</span>
+                <span class="checklist-text">Capitals 0/5</span>
+              </li>
+              <li class="checklist-item" data-counter="symbols">
+                <span class="checklist-icon" aria-hidden="true">&#9675;</span>
+                <span class="checklist-text">Symbols 0/6</span>
+              </li>
+              <li class="checklist-item" data-counter="hyphens">
+                <span class="checklist-icon" aria-hidden="true">&#9675;</span>
+                <span class="checklist-text">Hyphens 0/2</span>
+              </li>
+              <li class="checklist-item" data-counter="length">
+                <span class="checklist-icon" aria-hidden="true">&#9675;</span>
+                <span class="checklist-text">Length 0/13</span>
+              </li>
+            </ul>
+
+            <ul id="password-errors" class="error-list" hidden></ul>
+          </div>
+
+          <!-- Username Field -->
+          <div class="field-group" data-field="username">
+            <div class="label-row">
+              <label for="username" class="field-label">
+                Username <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <span id="username-valid-badge" class="valid-badge" hidden>
+                <span aria-hidden="true">&#10003;</span> Valid
+              </span>
+            </div>
+
+            <input
+              id="username"
+              name="username"
+              type="text"
+              class="field-input"
+              autocomplete="username"
+              required
+              aria-describedby="username-hint username-errors"
+            />
+
+            <p id="username-hint" class="field-hint">
+              3 to 20 ASCII letters (A&ndash;Z, a&ndash;z). No spaces, digits, or symbols.
+            </p>
+
+            <ul id="username-errors" class="error-list" hidden></ul>
+          </div>
+
+          <!-- Gmail Address Field -->
+          <div class="field-group" data-field="email">
+            <div class="label-row">
+              <label for="email" class="field-label">
+                Gmail address <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <span id="email-valid-badge" class="valid-badge" hidden>
+                <span aria-hidden="true">&#10003;</span> Valid
+              </span>
+            </div>
+
+            <input
+              id="email"
+              name="email"
+              type="email"
+              class="field-input"
+              autocomplete="email"
+              required
+              aria-describedby="email-hint email-errors"
+            />
+
+            <p id="email-hint" class="field-hint">
+              Must end with <code>@gmail.com</code> (case-insensitive domain).
+            </p>
+
+            <ul id="email-errors" class="error-list" hidden></ul>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="form-actions">
+            <button id="submit-btn" type="submit" class="btn btn-primary">
+              Submit
+            </button>
+            <button id="reset-btn" type="button" class="btn btn-secondary">
+              Reset
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="validators.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
